@@ -3,24 +3,18 @@
 import { useState } from "react";
 import { useCoffeeList } from "../hooks/useCofeeList";
 import { Coffee } from "../service/coffeListService";
+import { City } from "../hooks/useCofeeList";
 
-import {
-  Wifi,
-  MapPin,
-  Clock,
-  House,
-  Wind,
-} from "@deemlol/next-icons";
+import { Wifi, MapPin, Clock, House, Wind } from "@deemlol/next-icons";
 
 export default function CoffeeSection() {
-  const [city, setCity] = useState("Surabaya");
+  const [city, setCity] = useState<City>("Surabaya");
   const { data, loading } = useCoffeeList(city);
 
   const cities = ["Surabaya", "Malang", "Jakarta", "Bandung"];
 
   return (
     <section className="p-20 bg-[#f5f2ee] text-black">
-
       {/* Header */}
       <div className="flex justify-between items-center mb-10">
         <h2 className="text-4xl font-bold">
@@ -30,10 +24,9 @@ export default function CoffeeSection() {
         {/* Dropdown Kota */}
         <select
           value={city}
-          onChange={(e) => setCity(e.target.value)}
+          onChange={(e) => setCity(e.target.value as City)}
           className="border px-4 py-2 rounded-full"
         >
-          
           {cities.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -66,9 +59,7 @@ export default function CoffeeSection() {
                 <li className="flex items-center gap-2">
                   <Wifi
                     size={16}
-                    className={
-                      coffee.wifi ? "text-green-600" : "text-gray-400"
-                    }
+                    className={coffee.wifi ? "text-green-600" : "text-gray-400"}
                   />
                   {coffee.wifi ? "Wifi tersedia" : "Tidak ada wifi"}
                 </li>
