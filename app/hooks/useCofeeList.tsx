@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { getCoffeeList } from "../service/coffeListService";
 import { Coffee } from "../service/coffeListService";
-
-export type City = "Surabaya" | "Malang" | "Jakarta" | "Bandung";
+import { City } from "../types/cityTypes";
 
 export function useCoffeeList(city: City) {
   const [data, setData] = useState<Coffee[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    setLoading(true);
+
     async function fetchData() {
       try {
         const res = await getCoffeeList(city);

@@ -1,3 +1,5 @@
+import { City } from "../types/cityTypes";
+
 type OverpassTags = {
   name?: string;
   "addr:street"?: string;
@@ -19,8 +21,6 @@ type OverpassElement = {
 type OverpassResponse = {
   elements: OverpassElement[];
 };
-
-type City = "Surabaya" | "Malang" | "Jakarta" | "Bandung";
 
 const cityMap: Record<City, string> = {
   Surabaya: "-7.35,112.65,-7.20,112.85",
